@@ -1,277 +1,321 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Junghye Kim</title>
-
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junghye Kim</title>
+<meta name="description" content="Junghye Kim, M.S. student in Artificial Intelligence at Korea University (AGILAB). Multimodal models that ground their reasoning in visual evidence: video reasoning, egocentric video understanding, and reward modeling for video generation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-    :root {
-        --bg: #fafafa;
-        --text: #1f2933;
-        --muted: #6b7280;
-        --border: #e5e7eb;
-        --accent: #1f4e79;
-        --accent-hover: #163a5a;
-    }
+/* VOICE  personal research page: bright, refined, quietly luxurious, lots of air
+   IDEA   a finely printed portfolio: a blush paper band, a serif name, hairline rules, figures framed like plates
+   PICTURE the portrait framed on a soft blush-to-peach wash in the opening band, then each paper with its key figure
+   COLOUR white ground, blush wash, warm near-black ink, rose accent; one light palette only
+   TYPE   Instrument Serif for the name and section titles, Inter for text
+   LAYOUT laptop: portrait left, name and introduction right, sections as a serif label rail + content; phone: portrait, name, text */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1f1a1d;--muted:#6b6267;--line:#efe4e7;--blush:#fbf2f4;--peach:#fff7f1;--rose:#a8325a;--rose-deep:#86213f;--rose-soft:#f8e6ec;--frame:#ffffff}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
+h1,h2{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;margin:0}
+h3{margin:0}
 
-    * {
-        box-sizing: border-box;
-    }
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.5) blur(12px);-webkit-backdrop-filter:saturate(1.5) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;flex-wrap:wrap}
+.brand{font-family:"Instrument Serif",Georgia,serif;font-size:24px;line-height:1}
+.nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav a{font-size:14.5px;color:var(--muted);padding:8px 12px;border-radius:999px}
+.nav a:hover{color:var(--rose-deep);background:var(--rose-soft)}
 
-    body {
-        margin: 0;
-        padding: 0;
-        font-family: 'Inter', sans-serif;
-        line-height: 1.75;
-        color: var(--text);
-        background: var(--bg);
-    }
+/* hero */
+.heroband{background:linear-gradient(160deg,var(--peach) 0%,var(--blush) 55%,#f9eaf0 100%);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"photo head" "photo body";column-gap:64px;padding-top:76px;padding-bottom:72px;align-items:start}
+.photo{grid-area:photo}
+.head{grid-area:head}
+.body{grid-area:body}
+.photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:22px;border:8px solid var(--frame);box-shadow:0 1px 2px rgba(120,40,60,.06),0 18px 40px -22px rgba(120,40,60,.35);animation:rise .8s ease-out both}
+h1{font-size:clamp(52px,7vw,84px);line-height:1;letter-spacing:-.02em}
+.body p{margin:16px 0 0;max-width:66ch;font-size:16.5px}
+.body p:first-child{margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.chips li{font-size:14px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid #f0dbe2;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #ecd6dd;background:rgba(255,255,255,.8);font-size:15px;font-weight:500;transition:border-color .15s,background .15s,color .15s}
+.btn:hover{border-color:var(--rose);color:var(--rose-deep)}
+.btn.primary{background:var(--rose);color:#fff;border-color:var(--rose)}
+.btn.primary:hover{background:var(--rose-deep);border-color:var(--rose-deep);color:#fff}
+.btn svg{width:16px;height:16px;flex:none}
+.contact{margin-top:20px;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 20px}
+.contact a:hover{color:var(--rose-deep)}
+.avail{margin-top:20px;display:inline-flex;align-items:center;gap:10px;font-size:15px;padding:10px 16px;border-radius:999px;background:#fff;border:1px solid #f0dbe2}
+.avail i{width:8px;height:8px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 4px var(--rose-soft);flex:none}
 
-    .container {
-        max-width: 880px;
-        margin: 64px auto;
-        padding: 0 32px;
-    }
+/* sections */
+.band.tint{background:linear-gradient(180deg,#fffafb,var(--blush))}
+.sec{display:grid;grid-template-columns:210px minmax(0,1fr);column-gap:64px;padding-top:64px;padding-bottom:64px}
+.band+.band .sec{border-top:1px solid var(--line)}
+.band.tint .sec,.band.tint+.band .sec{border-top:0}
+.sec>header h2{font-size:38px;line-height:1.05}
+.sec>header p{margin:10px 0 0;font-size:14px;color:var(--muted)}
 
-    .profile {
-        display: flex;
-        align-items: flex-start;
-        gap: 40px;
-        padding-bottom: 42px;
-        border-bottom: 1px solid var(--border);
-    }
+/* publications */
+.pub{display:grid;grid-template-columns:230px minmax(0,1fr);gap:30px;padding:30px 0;border-bottom:1px solid var(--line)}
+.pub:first-child{padding-top:4px}
+.pub:last-child{border-bottom:0;padding-bottom:0}
+.thumb{display:flex;align-items:center;justify-content:center;aspect-ratio:16/11;background:var(--frame);border:1px solid var(--line);border-radius:14px;padding:12px;overflow:hidden;box-shadow:0 12px 28px -20px rgba(120,40,60,.3)}
+.thumb img{max-height:100%;width:auto;object-fit:contain;transition:transform .4s ease}
+.pub:hover .thumb img{transform:scale(1.035)}
+.venue{display:inline-block;font-size:13px;font-weight:600;color:var(--rose-deep);background:var(--rose-soft);padding:3px 11px;border-radius:999px}
+.venue.plain{color:var(--muted);background:#f4eef0}
+.pub h3{font-size:19px;line-height:1.38;font-weight:600;margin:12px 0 6px}
+.pub h3 a:hover{color:var(--rose-deep)}
+.authors{margin:0;font-size:15px;color:var(--muted)}
+.authors b{color:var(--ink);font-weight:600}
+.sum{margin:12px 0 0;display:grid;gap:6px}
+.sum p{margin:0;font-size:15.5px;line-height:1.6}
+.sum b{display:inline-block;min-width:0;margin-right:8px;font-weight:600;color:var(--rose-deep)}
+.plinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.plinks a{font-size:14px;font-weight:500;padding:6px 14px;border:1px solid #ecd6dd;border-radius:999px;background:#fff}
+.plinks a:hover{border-color:var(--rose);color:var(--rose-deep)}
 
-    .profile-img {
-        width: 180px;
-        height: 220px;
-        object-fit: cover;
-        border-radius: 10px;
-        border: 1px solid var(--border);
-    }
-    .contact-email {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    }
-    
-    .email-list {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-    }
+/* timeline rows */
+.rows{display:grid;gap:28px}
+.row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px}
+.when{font-size:14px;color:var(--muted);white-space:nowrap;padding-top:3px;font-variant-numeric:tabular-nums}
+.row h3{font-size:17px;font-weight:600;line-height:1.4}
+.row .org{margin:2px 0 0;color:var(--muted);font-size:15px}
+.row ul{margin:10px 0 0;padding-left:18px}
+.row li{margin:4px 0;font-size:15.5px}
+.row li::marker{color:var(--rose)}
+.row p.note{margin:8px 0 0;font-size:15.5px}
 
-    .profile-info {
-        flex: 1;
-        padding-top: 4px;
-    }
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
+.duo h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;margin-bottom:14px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.list li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:15.5px}
+.list span{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px;padding-top:2px}
 
-    h1 {
-        margin: 0 0 14px;
-        font-size: 2.45rem;
-        font-weight: 700;
-        line-height: 1.15;
-        letter-spacing: -0.04em;
-    }
+footer{background:var(--blush);border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-    h2 {
-        margin: 46px 0 18px;
-        font-size: 1.18rem;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        color: var(--text);
-    }
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-    p {
-        margin: 0 0 14px;
-        font-size: 1rem;
-    }
-
-    .contact {
-        color: var(--muted);
-        margin-bottom: 18px;
-    }
-
-    a {
-        color: var(--accent);
-        text-decoration: none;
-        font-weight: 600;
-    }
-
-    a:hover {
-        color: var(--accent-hover);
-        text-decoration: underline;
-    }
-
-    .links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 18px;
-        margin-top: 18px;
-    }
-
-    .links a {
-        color: var(--text);
-        font-size: 0.96rem;
-        font-weight: 500;
-        border-bottom: 1px solid transparent;
-    }
-
-    .links a:hover {
-        color: var(--accent);
-        text-decoration: none;
-        border-bottom: 1px solid var(--accent);
-    }
-
-    .section {
-        margin-top: 0;
-    }
-
-    .publication-item {
-        padding: 20px 0;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .publication-item:last-child {
-        border-bottom: none;
-    }
-
-    .publication-title {
-        margin-bottom: 6px;
-        font-weight: 700;
-        line-height: 1.55;
-    }
-
-    .publication-authors {
-        margin-bottom: 4px;
-        color: var(--muted);
-        line-height: 1.6;
-    }
-
-    .publication-venue {
-        margin-bottom: 0;
-        color: var(--muted);
-        font-size: 0.95rem;
-    }
-
-    .note {
-        color: var(--muted);
-        font-size: 0.95rem;
-    }
-
-    @media (max-width: 720px) {
-        .container {
-            margin: 36px auto;
-            padding: 0 24px;
-        }
-
-        .profile {
-            flex-direction: column;
-            gap: 24px;
-            padding-bottom: 34px;
-        }
-
-        .profile-img {
-            width: 160px;
-            height: 200px;
-        }
-
-        h1 {
-            font-size: 2.1rem;
-        }
-
-        h2 {
-            margin-top: 38px;
-        }
-    }
-    
+@media (max-width:880px){
+  .hero{grid-template-columns:220px minmax(0,1fr);column-gap:36px;padding-top:52px;padding-bottom:52px}
+  .sec{grid-template-columns:minmax(0,1fr);row-gap:26px;padding-top:48px;padding-bottom:48px}
+  .pub{grid-template-columns:190px minmax(0,1fr);gap:22px}
+}
+@media (max-width:600px){
+  .top .wrap{padding-top:6px;padding-bottom:6px}
+  .nav a{padding:6px 9px;font-size:14px}
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"photo" "head" "body";row-gap:22px;padding-top:32px;padding-bottom:44px}
+  .body p:first-child{margin-top:0}
+  .photo img{max-width:250px}
+  .pub{grid-template-columns:minmax(0,1fr);gap:14px}
+  .thumb{aspect-ratio:16/9}
+  .row{grid-template-columns:minmax(0,1fr);gap:4px}
+  .duo{grid-template-columns:minmax(0,1fr);gap:34px}
+  .sec>header h2{font-size:34px}
+}
 </style>
-
-
 </head>
-
 <body>
-    <main class="container">
-        <section class="profile">
-            <img src="junghyekim_profile.jpeg" alt="Junghye Kim's profile picture" class="profile-img">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Junghye Kim</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="cv_junghyekim.pdf">CV</a>
+    </nav>
+  </div>
+</header>
 
+<div class="heroband" id="top">
+  <section class="wrap hero">
+    <div class="photo"><img src="assets/profile.jpg" alt="Portrait of Junghye Kim" width="640" height="823"></div>
+    <div class="head">
+      <h1>Junghye Kim</h1>
+    </div>
+    <div class="body">
+      <p>Hi, I am Junghye Kim, an M.S. student in Artificial Intelligence at Korea University, advised by Prof. Sungwoong Kim and Prof. Sungbin Lim at AGILAB.</p>
+      <p>My research focuses on multimodal intelligence through video understanding and generation. I investigate how models can learn the underlying dynamics of the visual world, reason beyond superficial correlations, and improve their capabilities through grounded reasoning and reward learning.</p>
+      <p>My long-term goal is to develop multimodal foundation models that understand and model the dynamics of the physical world — models that can anticipate the consequences of actions, simulate possible futures through physically and causally consistent video generation, and ultimately interact reliably with the real world.</p>
+      <ul class="chips" aria-label="Research interests">
+        <li>Multimodal Learning</li>
+        <li>Reward Modeling</li>
+        <li>Video Reasoning</li>
+        <li>Egocentric Video Understanding</li>
+        <li>Grounded Causal Reasoning</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="cv_junghyekim.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>CV</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=RPQxMJwAAAAJ&amp;hl=en">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-6 10 6-10 6z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg>Google Scholar</a>
+        <a class="btn" href="https://github.com/junghye01">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/junghye-kim-4a721b3b0/">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>LinkedIn</a>
+      </div>
+      <div class="contact">
+        <a href="mailto:jh0912@korea.ac.kr">jh0912@korea.ac.kr</a>
+        <a href="mailto:junghyekim01@gmail.com">junghyekim01@gmail.com</a>
+      </div>
+      <div class="avail"><i></i>Open to research internships, Jan – Aug 2027</div>
+    </div>
+  </section>
+</div>
 
-        <div class="profile-info">
-            <h1>Junghye Kim</h1>
-        
-            <div class="contact contact-email">
-                <strong>Email:</strong>
-                <div class="email-list">
-                    <a href="mailto:jh0912@korea.ac.kr">jh0912@korea.ac.kr</a>
-                    <a href="mailto:junghyekim01@gmail.com">junghyekim01@gmail.com</a>
-                </div>
-            </div>
-        
-            <div class="links">
-                <a href="cv_junghyekim.pdf" target="_blank">CV</a>
-                <a href="https://scholar.google.com/citations?user=RPQxMJwAAAAJ&hl=ko" target="_blank">Google Scholar</a>
-                <a href="https://www.linkedin.com/in/junghye-kim-4a721b3b0/" target="_blank">LinkedIn</a>
-                <a href="https://github.com/junghye01" target="_blank">GitHub</a>
-            </div>
+<main>
+  <div class="band">
+  <section class="wrap sec" id="publications">
+    <header><h2>Publications</h2><p>* Equal contribution</p></header>
+    <div>
+      <article class="pub">
+        <a class="thumb" href="https://arxiv.org/abs/2611.40737"><img src="assets/pub/egospark.jpg" alt="EgoSPARK construction pipeline and an instance example" loading="lazy"></a>
+        <div>
+          <span class="venue plain">arXiv 2026, under review</span>
+          <h3><a href="https://arxiv.org/abs/2611.40737">EgoSPARK: Do Video Models Find the Right Evidence for Egocentric Causal Question Answering?</a></h3>
+          <p class="authors"><b>Junghye Kim</b>, Sehun Lee, Soohyun Oh, Yoonjin Oh, Eunseo Lee, Sungbin Lim, Sungwoong Kim</p>
+          <div class="sum"><p><b>Problem</b>Existing video reasoning models struggle to recover relevant events, understand functional roles and interactions, and distinguish causal dependencies from spurious correlations. Yet existing benchmarks largely assess answer correctness or spatio-temporal localization, overlooking the structured evidence needed for causal reasoning. Consequently, correct answers do not necessarily reflect correct causal understanding.</p><p><b>Method</b>We introduce EgoSPARK, a grounded causal video QA benchmark comprising 29.8K questions from 13 egocentric datasets, with structured annotations of key events, role-aware hand–object interactions, and typed event dependencies. We further propose SPARK-G, a structured grounding approach that explicitly predicts causal evidence before answering.</p><p><b>Results</b>Even GPT-6.1 Sol grounds only 8.3% of its correct answers in fully correct evidence, revealing a substantial gap between answer accuracy and grounded causal understanding. Our controlled experiments identify systematic failures in multi-event recovery, functional role recognition, interaction association, and dependency reasoning. SPARK-G achieves the best key-event and dependency recovery among the evaluated models.</p></div>
+          <div class="plinks"><a href="https://arxiv.org/abs/2611.40737">arXiv</a></div>
         </div>
-    </section>
+      </article>
 
-    <section class="section">
-        <h2>About Me</h2>
-
-        <p>
-            I'm a M.S. student at Korea University's
-            <a href="https://agi.korea.ac.kr/" target="_blank">AGILAB</a>,
-            currently advised by Prof. Sungwoong Kim and Prof. Sungbin Lim.
-        </p>
-
-        <p>
-            My research interests lie in video understanding and multimodal reasoning,
-            with a focus on enabling AI systems to understand complex real-world scenarios as humans do.
-            I am particularly interested in modeling fine-grained human-object interactions,
-            temporal dynamics, and causal relationships in videos to develop reliable video understanding systems.
-        </p>
-    </section>
-
-    <section class="section">
-        <h2>Publications</h2>
-
-        <div class="publication-item">
-            <p class="publication-title">
-                <a href="https://arxiv.org/abs/2606.11838" target="_blank">
-                    Plan-and-Verify Video Reward Reasoning with Spatio-Temporal Scene Graph Grounding
-                </a>
-            </p>
-            <p class="publication-authors">
-                Hyomin Kim*, Junghye Kim*, Joanie Hayoun Chung, Yoonjin Oh, Kyungjae Lee, Sungbin Lim, Sungwoong Kim
-            </p>
-            <p class="publication-venue">
-                EMNLP 2026 (Main Conference) <span class="note">(* Equal contribution)</span>
-            </p>
+      <article class="pub">
+        <a class="thumb" href="https://arxiv.org/abs/2606.11838"><img src="assets/pub/sgpvr.jpg" alt="SG-PVR framework overview" loading="lazy"></a>
+        <div>
+          <span class="venue">EMNLP 2026, Main Conference</span>
+          <h3><a href="https://arxiv.org/abs/2606.11838">Plan-and-Verify Video Reward Reasoning with Spatio-Temporal Scene Graph Grounding</a></h3>
+          <p class="authors">Hyomin Kim*, <b>Junghye Kim*</b>, Joanie Hayoun Chung, Yoonjin Oh, Kyungjae Lee, Sungbin Lim, Sungwoong Kim</p>
+          <div class="sum"><p><b>Problem</b>Reasoning-based video reward models do not specify which prompt requirements to verify, and their video-only free-form reasoning struggles with complex temporal semantics such as event order, state changes, and relations.</p><p><b>Method</b>SG-PVR decomposes the prompt into atomic verification claims and verifies each against both the raw video and a spatio-temporal scene graph of entities, events, and their temporal relations.</p><p><b>Results</b>It achieves the best accuracy on fine-grained temporal semantics among the compared methods, about twice that of VideoScore2, and improves compositional alignment in text-to-video generation as a reranker. Ablations show that plan-and-verify reasoning and scene-graph grounding are complementary.</p></div>
+          <div class="plinks"><a href="https://arxiv.org/abs/2606.11838">arXiv</a></div>
         </div>
+      </article>
 
-        <div class="publication-item">
-            <p class="publication-title">
-                <a href="https://doi.org/10.1109/ACCESS.2024.3351888" target="_blank">
-                    DGU-HAO: A Dataset with Daily Life Objects for Comprehensive 3D Human Action Analysis
-                </a>
-            </p>
-            <p class="publication-authors">
-                Jiho Park, Junghye Kim, Yujung Gil, Dongho Kim
-            </p>
-            <p class="publication-venue">
-                IEEE Access, 2024
-            </p>
+      <article class="pub">
+        <div class="thumb"><img src="assets/pub/lymph.jpg" alt="Model training and testing process" loading="lazy"></div>
+        <div>
+          <span class="venue plain">Under review, 2026</span>
+          <h3>Automated Mediastinal Lymph Node Segmentation in Lung Cancer Patients using U-Mamba: Size-Stratified Reliability and Anatomical Generalizability</h3>
+          <p class="authors">Junyoung Yoon*, Yura Ahn*, <b>Junghye Kim</b>, Youngjae Kim, Sang Min Lee, Hyunna Lee</p>
+          <div class="sum"><p><b>Problem</b>Mediastinal lymph nodes on CT are small, low in contrast, and widely varied in size, so overall scores can hide whether a model is reliable for clinically significant nodes, 10 mm or larger in short axis.</p><p><b>Method</b>Developed a 3D segmentation model with U-Mamba, which adds Mamba blocks to the U-Net encoder to capture long-range context in CT volumes, trained on contrast-enhanced chest CT of 279 patients.</p><p><b>Results</b>In a size-stratified evaluation on 50 held-out patients, the model was reliable on clinically significant nodes, detecting 94.07% of them, and its accuracy rose with node size.</p></div>
         </div>
-    </section>
+      </article>
+
+      <article class="pub">
+        <a class="thumb" href="https://ieeexplore.ieee.org/document/10385044"><img src="assets/pub/dguhao.jpg" alt="DGU-HAO data capture and processing pipeline" loading="lazy"></a>
+        <div>
+          <span class="venue">IEEE Access, 2024</span>
+          <h3><a href="https://ieeexplore.ieee.org/document/10385044">DGU-HAO: A Dataset with Daily Life Objects for Comprehensive 3D Human Action Analysis</a></h3>
+          <p class="authors">Jiho Park, <b>Junghye Kim</b>, Yujung Gil, Dongho Kim</p>
+          <div class="sum"><p><b>Problem</b>Existing 3D human action datasets rarely record the objects people interact with and need separate preprocessing for each modality.</p><p><b>Method</b>A multimodal dataset of 67,505 motion-capture samples covering 63 daily actions with 60 objects, combining 3D skeletons, three-view video, and object point clouds, with a pipeline that converts motion capture into standard skeleton formats.</p><p><b>Results</b>Under the same recognition model, DGU-HAO yields the highest joint-input accuracy among six 3D action datasets, and it supports human–object interaction analysis, action generation, and real-time detection.</p></div>
+          <div class="plinks"><a href="https://ieeexplore.ieee.org/document/10385044">IEEE Xplore</a></div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <a class="thumb" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705321"><img src="assets/pub/apmt.jpg" alt="APMT question type classifier" loading="lazy"></a>
+        <div>
+          <span class="venue">KSC 2023</span>
+          <h3><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705321">APMT: Improving VQA Answer Performance with Adaptive Prompting</a></h3>
+          <p class="authors">Yunji Kim, <b>Junghye Kim</b>, Yeosol Heo, Jihie Kim</p>
+          <div class="sum"><p><b>Problem</b>VQA questions need either a one- or two-word answer or a reasoned sentence, and tuning a model for one type can hurt the other.</p><p><b>Method</b>APMT classifies each question by its expected answer type and gives BLIP-2 a matching prompt without retraining, and FastChat-T5 turns the answer into an explanation.</p><p><b>Results</b>Image captions gave the language model the most useful context for explanations, while the vision-language model's own explanation acted as noise.</p></div>
+          <div class="plinks"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705321">DBpia</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  </div>
+
+  <div class="band tint">
+  <section class="wrap sec" id="experience">
+    <header><h2>Experience</h2></header>
+    <div class="rows">
+      <div class="row">
+        <div class="when">Apr 2025 – Present</div>
+        <div>
+          <h3>Graduate Researcher</h3>
+          <p class="org">AGILAB, Korea University (Research Intern, Apr – Aug 2025)</p>
+          <p class="note">Conducted research on grounded video reasoning and video reward modeling, contributing a first-author benchmark paper (under review) and a co-first-author EMNLP 2026 paper.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Aug 2024 – Apr 2025</div>
+        <div>
+          <h3>Researcher</h3>
+          <p class="org">Seoul Asan Medical Center</p>
+          <p class="note">Developed 3D CT segmentation models for mediastinal lymph nodes and liver tumors, contributing a lymph node segmentation paper (under review) and a weakly supervised approach that reduces manual annotation.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Apr – Oct 2023</div>
+        <div>
+          <h3>Student Researcher</h3>
+          <p class="org">Wbridge Engineering Research Program, Korean Women in Science and Technology Foundation</p>
+          <p class="note">Developed APMT, an adaptive prompting method that lets one VQA model handle both short-answer and explanation questions, contributing a KSC 2023 paper.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Jan – Oct 2023</div>
+        <div>
+          <h3>Research Intern</h3>
+          <p class="org">Data Analysis &amp; Machine Intelligence Lab, Dongguk University</p>
+          <p class="note">Developed a Korean video captioning model through transfer learning from a Transformer-based multilingual model, extending video captioning beyond English.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Aug – Dec 2022</div>
+        <div>
+          <h3>Student Researcher</h3>
+          <p class="org">NIA AI Data Construction Project, National Information Society Agency</p>
+          <p class="note">Built the skeleton preprocessing pipeline for DGU-HAO, a multimodal 3D human–object interaction dataset, contributing to its release and an IEEE Access 2024 paper.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="band">
+  <section class="wrap sec" id="education">
+    <header><h2>Education</h2></header>
+    <div class="rows">
+      <div class="row">
+        <div class="when">Sep 2025 – Aug 2027<br>(expected)</div>
+        <div>
+          <h3>M.S. in Artificial Intelligence, Korea University</h3>
+          <p class="org">Advisors: Prof. Sungwoong Kim and Prof. Sungbin Lim</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Feb 2020 – Feb 2024</div>
+        <div>
+          <h3>B.S., Dongguk University</h3>
+          <p class="org">Information &amp; Communication Engineering, double major in Data Science. GPA 4.26/4.5, Summa Cum Laude</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
 </main>
 
-
+<footer>
+  <div class="wrap">
+    <span>© 2026 Junghye Kim</span>
+    <span>Last updated December 2026</span>
+  </div>
+</footer>
 </body>
 </html>
