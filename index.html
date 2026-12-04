@@ -210,12 +210,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </article>
 
       <article class="pub">
-        <div class="thumb"><img src="assets/pub/lymph.jpg" alt="Model training and testing process" loading="lazy"></div>
+        <div class="thumb"><img src="assets/pub/lymph.jpg" alt="Lymph node model training and testing process" loading="lazy"></div>
         <div>
           <span class="venue plain">Under review, 2026</span>
           <h3>Automated Mediastinal Lymph Node Segmentation in Lung Cancer Patients using U-Mamba: Size-Stratified Reliability and Anatomical Generalizability</h3>
           <p class="authors">Junyoung Yoon*, Yura Ahn*, <b>Junghye Kim</b>, Youngjae Kim, Sang Min Lee, Hyunna Lee</p>
-          <div class="sum"><p><b>Problem</b>Mediastinal lymph nodes on CT are small, low in contrast, and widely varied in size, so overall scores can hide whether a model is reliable for clinically significant nodes, 10 mm or larger in short axis.</p><p><b>Method</b>Developed a 3D segmentation model with U-Mamba, which adds Mamba blocks to the U-Net encoder to capture long-range context in CT volumes, trained on contrast-enhanced chest CT of 279 patients.</p><p><b>Results</b>In a size-stratified evaluation on 50 held-out patients, the model was reliable on clinically significant nodes, detecting 94.07% of them, and its accuracy rose with node size.</p></div>
+          <div class="sum"><p><b>Problem</b>Mediastinal lymph node assessment on CT, key to lung cancer staging, relies on visual detection and short-axis measurement. Small nodes are hard to separate from adjacent vessels and soft tissue, and prior segmentation methods lack validation across clinically relevant size thresholds.</p><p><b>Method</b>Developed a fully supervised 3D U-Mamba model, which adds Mamba blocks to a U-Net encoder to capture long-range context in high-resolution CT, trained on contrast-enhanced chest CT of 279 lung cancer patients. Evaluated it on a temporally separated test set of 50 patients across five short-axis size strata, with an additional analysis limited to mediastinal stations.</p><p><b>Results</b>Accuracy rose stepwise with node size. Detection increased from 41.83% across all nodes to 88.89% for nodes of 10 mm or larger, and DSC from 0.6098 to 0.7010. Only 2.32% of predictions were false positives, and within mediastinal stations, nodes of 10 mm or larger reached 95.40% detection.</p></div>
         </div>
       </article>
 
